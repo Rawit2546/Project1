@@ -1,0 +1,35 @@
+<div class="register-wrapper">
+    <div class="register-card">
+        <h2>สมัครสมาชิก</h2>
+        <p class="subtitle">สร้างบัญชีผู้ใช้งานใหม่</p>
+
+        <form (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label>ชื่อ-นามสกุล</label>
+                <input type="text" [(ngModel)]="user.name" name="name" placeholder="สมชาย ใจดี" required>
+            </div>
+
+            <div class="form-group">
+                <label>อีเมล</label>
+                <input type="email" [(ngModel)]="user.email" name="email" placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>รหัสผ่าน</label>
+                <input type="password" [(ngModel)]="user.password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-group">
+                <label>ยืนยันรหัสผ่าน</label>
+                <input type="password" [(ngModel)]="user.confirmPassword" name="confirmPassword" placeholder="••••••••"
+                    required>
+            </div>
+
+            <button type="submit">สมัครสมาชิก</button>
+
+            <div class="login-link">
+                <p>มีบัญชีอยู่แล้ว? <a routerLink="/login">เข้าสู่ระบบ</a></p>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="p-6 h-full flex flex-col">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-slate-800">ปฏิทินงาน (Calendar)</h1>
+        <div class="flex items-center gap-4">
+            <button (click)="prevMonth()" class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="w-6 h-6 text-slate-600">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+            </button>
+            <span class="text-xl font-semibold text-slate-700 w-48 text-center">
+                {{ currentDate | date:'MMMM yyyy' }}
+            </span>
+            <button (click)="nextMonth()" class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="w-6 h-6 text-slate-600">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow border border-slate-200 flex-1 flex flex-col overflow-hidden">
+        <!-- Week Header -->
+        <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50">
+            <div *ngFor="let day of weekDays" class="py-3 text-center text-sm font-semibold text-slate-600">
+                {{ day }}
+            </div>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div class="grid grid-cols-7 flex-1 auto-rows-fr">
+            <div *ngFor="let day of calendarDays"
+                class="min-h-[120px] border-b border-r border-slate-100 p-2 transition-colors hover:bg-slate-50 relative"
+                [ngClass]="{'bg-slate-50/50 text-slate-400': day.isOtherMonth, 'bg-white': !day.isOtherMonth}">
+
+                <!-- Date Number -->
+                <div class="flex justify-between items-start mb-2">
+                    <span class="text-sm font-medium w-7 h-7 flex items-center justify-center rounded-full"
+                        [ngClass]="{'bg-blue-600 text-white': day.isToday, 'text-slate-700': !day.isToday}">
+                        {{ day.dayNumber }}
+                    </span>
+                </div>
+
+                <!-- Events List -->
+                <div class="flex flex-col gap-1 overflow-y-auto max-h-[100px] custom-scrollbar">
+                    <ng-container *ngFor="let event of day.events">
+                        <!-- Quotation Event -->
+                        <a *ngIf="event.type === 'quotation'" [routerLink]="['/quotations/edit', event.id]"
+                            class="block text-xs bg-green-100 text-green-800 border-l-2 border-green-500 px-1.5 py-1 rounded truncate hover:opacity-80 transition-opacity"
+                            title="Quotation: {{event.title}} - {{event.amount | currency}}">
+                            <div class="font-semibold truncate">{{ event.title }}</div>
+                            <div class="text-[10px] opacity-75">{{ event.amount | currency }}</div>
+                        </a>
+
+                        <!-- PO Event -->
+                        <a *ngIf="event.type === 'po'" [routerLink]="['/purchase-orders/edit', event.id]"
+                            class="block text-xs bg-blue-100 text-blue-800 border-l-2 border-blue-500 px-1.5 py-1 rounded truncate hover:opacity-80 transition-opacity"
+                            title="PO: {{event.title}} - {{event.amount | currency}}">
+                            <div class="font-semibold truncate">{{ event.title }}</div>
+                            <div class="text-[10px] opacity-75">{{ event.amount | currency }}</div>
+                        </a>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
